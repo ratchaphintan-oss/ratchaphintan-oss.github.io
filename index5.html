@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แนะนำตัวและสภาพอากาศ</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f0f8ff;
+            text-align:center;
+            margin:40px;
+        }
+
+        .card{
+            width:600px;
+            margin:auto;
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,.2);
+            cursor: pointer;
+        }
+
+        .card.img {
+            width:10%;
+            height: 10px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+
+        h2{
+            color:#0077cc;
+        }
+
+        #weather{
+            margin-top:20px;
+            font-size:18px;
+        }
+
+        button{
+            margin-top:20px;
+            padding:10px 20px;
+            background:green;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+                               
+        button:hover{                      
+            background:red;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="card">
+
+    <h2>แนะนำตัว</h2>
+    <img src="image12.jpg"   alt="รูปของฉัน">
+    <p><strong>ชื่อ:</strong> กองแก้ว  ตันวัฒนะ</p>
+    <p><strong>สังกัด:</strong> ผกส.กฟจ.ตราด</p>
+    <p><strong>เหตุผลที่อยากเข้า  Devpool:</strong> สนใจทำผลิตภัณฑ์ดิจิทัล</p>
+
+    <hr>
+    <h2>สภาพอากาศปัจจุบัน</h2>
+
+
+    <div id="weather">
+        กดปุ่มเพื่อโหลดข้อมูล
+    </div>
+
+    <button onclick="getWeather()">
+        ดึงข้อมูลสภาพอากาศ
+    </button>
+
+
+</div>
+
+<script>
+
+async function getWeather(){
+
+    const url =
+    "https://api.open-meteo.com/v1/forecast?latitude=13.7563&longitude=100.5018&current=temperature_2m,relative_humidity_2m,wind_speed_10m";
+
+    try{
+
+        const response = await fetch(url);
+
+        const data = await response.json();
+
+        document.getElementById("weather").innerHTML = `
+            🌡️ อุณหภูมิ : ${data.current.temperature_2m} °C <br><br>
+
+            💧 ความชื้น : ${data.current.relative_humidity_2m}% <br><br>
+
+            💨 ความเร็วลม : ${data.current.wind_speed_10m} km/h <br><br>
+
+            🕒 เวลา : ${data.current.time}
+        `;
+
+    }catch(error){
+
+        document.getElementById("weather").innerHTML =
+        "ไม่สามารถดึงข้อมูลได้";
+
+        console.log(error);
+
+    }
+
+}
+
+</script>
+
+           
+</body>
+</html>
+
